@@ -88,8 +88,7 @@ function openViewer(event) {
   if (isPhoto) {
     element.alt = photo.alt;
     mediaName.textContent = local('IROS 2025，杭州', 'IROS 2025, Hangzhou');
-    mediaNote.textContent = local('2025 年 10 月，我在杭州的 IROS 年会上作了 FASTNav 的口头报告并展示海报。',
-      'In October 2025, I presented FASTNav in a talk and a poster at IROS in Hangzhou.');
+    mediaNote.textContent = '';
   } else {
     const article = a.dataset.project ? document.getElementById(a.dataset.project) : a.closest('article');
     const title = article.querySelector('h3').textContent.split(':')[0];
