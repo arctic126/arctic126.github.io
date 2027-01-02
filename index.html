@@ -298,14 +298,59 @@
 
   <section id="projects">
     <h2 data-en="Projects">项目经历</h2>
+    <article id="embodied-hl" class="project" data-year="2026" data-tags="Heuristic Learning Coding Agent Robot-Use Agent 具身智能体 启发式学习 技能复用 LIBERO Isaac Sim Qwen3-VL" data-name="Embodied HL Agent" data-name-en="Embodied HL Agent" data-topic="机器人技能迭代与复用" data-topic-en="Learning and reusing robot skills">
+      <a class="preview" data-project="embodied-hl" data-scene="Isaac Sim 同色物体堆叠" data-scene-en="Stacking by height in Isaac Sim" href="videos/embodied-hl.mp4" data-clip data-caption="机械臂先将较矮的紫色圆柱放到黄色底座，确认堆叠稳定后，再将较高的紫色方块放到青色底座。Isaac Sim 仿真，3 倍速回放。" data-caption-en="The arm places the shorter purple cylinder on the yellow base, checks the stack, then moves the taller block onto the cyan base. Isaac Sim, 3× speed." aria-label="查看演示 · Isaac Sim 同色物体堆叠" data-label="Watch demo · Stacking by height in Isaac Sim">
+        <video muted playsinline loop preload="none" poster="videos/preview/embodied-hl.jpg" data-src="videos/preview/embodied-hl.mp4" aria-hidden="true"></video>
+        <span class="duration" aria-hidden="true">0:10</span>
+      </a>
+      <span class="year-mark">2026</span>
+      <p class="marginal"><i data-en="Fig. 5">图 5</i> <span data-en="The same transfer function was used in 35 of 40 LIBERO tasks.">LIBERO 的 40 项任务中，35 项复用了同一个搬运函数。</span></p>
+      <div class="scene-label"><span class="fig-num" aria-hidden="true">05</span><span data-en="Isaac Sim · Stacking two purple objects by height.">Isaac Sim · 同色物体按高度堆叠。</span></div>
+      <div class="record">
+        <div class="work-heading">
+          <h3 class="work-title">Embodied HL Agent</h3>
+          <p class="venue"><span data-en="Heuristic Learning for reusable robot skills">基于启发式学习的机器人技能迭代与复用</span></p>
+          <span class="work-date"><time datetime="2026-12" data-en="Dec 2026">2026.12</time> – <span data-en="Present">至今</span></span>
+        </div>
+        <div class="refined-copy">
+          <p class="compact"><span data-en="A coding agent refines Python skills using simulation traces. A local 2B model combines these skills to carry out instructions.">在开发阶段，Coding Agent 根据仿真轨迹改进 Python 技能。执行时，本地 2B 模型根据指令选择并组合技能。</span></p>
+          <p class="narrative"><span data-en="I use Heuristic Learning (HL) to improve robot skills. A coding agent studies failed trials, edits Python skills and tests each change from identical starting states. At run time, a local 2B model selects skills from text instructions. The skills handle perception, motion and local recovery.">采用启发式学习（Heuristic Learning，HL）改进机器人技能。Coding Agent 分析失败轨迹，修改 Python 代码和参数，再从相同初态回测。执行时，本地 2B 模型根据指令组合技能，机械臂利用视觉和夹爪反馈修正抓取位置，发现滑脱后重新抓取。</span></p>
+          <p class="outcome"><span class="cn">封装复合技能后，模型在 51 条英文任务模板上的计划完全匹配率达到 <strong>94.1%</strong>（48/51）。</span><span class="en" lang="en">With composite skills, the model exactly matched the reference plan for <strong>48 of 51</strong> English instructions (94.1%).</span></p>
+        </div>
+        <p class="abstract" data-en="A coding agent analyzes simulation failures, edits Python skills and retests each change from the same initial states. A local 2B text model combines skills at run time. The same transfer function served 35 of 40 LIBERO tasks.">采用启发式学习（Heuristic Learning，HL），由 Coding Agent 分析仿真失败轨迹，修改 Python 技能并在相同初态下回测。执行时，本地 2B 模型根据指令组合技能。LIBERO 的 40 项任务中，35 项复用了同一个搬运函数。</p>
+        <div class="links resources">
+          <a href="https://github.com/arctic126/Embodied-HL-Agent-Lab" target="_blank" rel="noopener noreferrer"><span>GitHub</span></a>
+          <a href="https://embodied-hl-agent.good-oasis-2642.chatgpt.site/" target="_blank" rel="noopener noreferrer"><span data-en="Project page">项目主页</span></a>
+          <a href="videos/embodied-hl.mp4" data-clip data-caption="Isaac Sim 仿真。机械臂按高度区分两个紫色物体，先后放到黄色和青色底座上。3 倍速回放。" data-caption-en="The arm stacks the shorter and taller purple objects on the yellow and cyan bases, respectively. Isaac Sim, 3× speed."><span data-en="Simulation">仿真演示</span></a>
+          <details>
+            <summary data-en="Evaluation">方法与评测</summary>
+            <div class="extra">
+              <p data-en="The text decoder of Qwen3-VL-2B-Instruct selects skills. A delivery skill expands into navigation, pickup, transport and placement. The simulator checks the final task state independently. A single transfer function served 35 of 40 LIBERO tasks.">使用 Qwen3-VL-2B-Instruct 的文本解码器选择技能。例如，一次配送调用会展开为导航、抓取、运输和放置，仿真器独立判定任务是否完成。LIBERO 的 40 项任务中，35 项复用了同一个搬运函数。</p>
+              <p class="prose-results" data-en="Of 51 English task templates, exact plan matches rose from 0 with primitive actions to 38 with added preconditions and 48 with composite skills.">在 51 条英文任务模板上，使用基础动作、补全前置条件和封装复合技能时，分别有 0、38、48 条生成计划与参考计划完全一致。</p>
+              <table class="evidence">
+                <caption><span data-en="Exact plan matches across 51 English templates in CALVIN and Fetch">CALVIN 与 Fetch · 51 条英文任务模板</span></caption>
+                <thead><tr><th scope="col"><span data-en="Tool interface">工具设计</span></th><th scope="col"><span data-en="Exact matches">计划完全匹配数</span></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><span data-en="Primitive actions">基础动作</span></th><td>0 / 51</td></tr>
+                  <tr><th scope="row"><span data-en="Added preconditions">补全前置条件</span></th><td>38 / 51</td></tr>
+                  <tr><th scope="row"><span data-en="Composite skills">封装复合技能</span></th><td><strong>48 / 51</strong></td></tr>
+                </tbody>
+              </table>
+              <p data-en="In a separate LIBERO-Pro test with fixed plans and no model calls, the first frozen controller with grip checks and local regrasping completed 100 of 159 dynamic cases, up from 84. The test covered eight tasks with one start and one seed per task.">另在 LIBERO-Pro 的 8 项任务中固定计划，不调用模型。加入夹持监测与局部重抓后，首次冻结版本在 159 个动态条件下的任务成功数由 84 增至 100。每项任务使用一个初态和一个随机种子。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
     <article id="bimanual" class="project" data-year="2025" data-tags="" data-name="双臂协作" data-name-en="Bimanual coordination" data-topic="多轮协商与任务规划" data-topic-en="Negotiation and planning">
       <a class="preview" data-project="bimanual" data-scene="双臂协商收纳胶带" data-scene-en="Coordinating two arms" href="videos/bimanual.mp4" data-clip data-caption="胶带位于工作台右侧，机械臂抓起胶带并放入收纳盒。" data-caption-en="The tape starts on the right side of the work surface and is placed in the box." aria-label="查看演示 · 两台机械臂将胶带放进盒子" data-label="Watch demo · Two arms putting tape in a box">
         <video muted playsinline loop preload="none" poster="videos/preview/bimanual.jpg" data-src="videos/preview/bimanual.mp4" aria-hidden="true"></video>
         <span class="duration" aria-hidden="true">0:10</span>
       </a>
       <span class="year-mark">2025</span>
-      <p class="marginal"><i data-en="Fig. 5">图 5</i> <span data-en="Across six environments, structured prompts raised multi-step planning success from 33.33% to 83.33%.">在 6 种环境中，改用链式提示后，多步任务的规划成功率从 33.33% 提升到 83.33%。</span></p>
-      <div class="scene-label"><span class="fig-num" aria-hidden="true">05</span><span data-en="The agents assign the grasp based on the tape’s location.">根据胶带位置决定由哪只手抓取。</span></div>
+      <p class="marginal"><i data-en="Fig. 6">图 6</i> <span data-en="Across six environments, structured prompts raised multi-step planning success from 33.33% to 83.33%.">在 6 种环境中，改用链式提示后，多步任务的规划成功率从 33.33% 提升到 83.33%。</span></p>
+      <div class="scene-label"><span class="fig-num" aria-hidden="true">06</span><span data-en="The agents assign the grasp based on the tape’s location.">根据胶带位置决定由哪只手抓取。</span></div>
       <div class="record">
         <div class="work-heading">
           <h3 class="work-title" data-en="Multi-agent planning for bimanual manipulation through dialogue">基于对话协商的多智能体双臂协作规划系统</h3>
@@ -347,8 +392,8 @@
         <span class="duration" aria-hidden="true">0:27</span>
       </a>
       <span class="year-mark">2026</span>
-      <p class="marginal"><i data-en="Fig. 6">图 6</i> <span data-en="The handheld device records images, pose, force and torque. The second half replays sensor data.">手持装置同步记录图像、位姿和六维力。视频后半段展示传感器数据回放。</span></p>
-      <div class="scene-label"><span class="fig-num" aria-hidden="true">06</span><span data-en="The handheld device records brush motion and contact forces.">手持示教装置采集刷洗轨迹与接触力。</span></div>
+      <p class="marginal"><i data-en="Fig. 7">图 7</i> <span data-en="The handheld device records images, pose, force and torque. The second half replays sensor data.">手持装置同步记录图像、位姿和六维力。视频后半段展示传感器数据回放。</span></p>
+      <div class="scene-label"><span class="fig-num" aria-hidden="true">07</span><span data-en="The handheld device records brush motion and contact forces.">手持示教装置采集刷洗轨迹与接触力。</span></div>
       <div class="record">
         <div class="work-heading">
           <h3 class="work-title" data-en="Learning contact-rich cleaning with a UMI-inspired device">类 UMI 示教装置设计与接触式清洁策略学习</h3>
@@ -418,8 +463,8 @@
               <img fetchpriority="low" src="assets/figures/jaka.png" alt="TwinCAT 六轴电机测试界面" data-alt="TwinCAT test interface for six motors" loading="eager" decoding="async" width="1046" height="565">
             </a>
       <span class="year-mark">2024</span>
-      <p class="marginal"><i data-en="Fig. 7">图 7</i> <span data-en="The TwinCAT interface lets an operator select axes, switch motion modes and log motor data.">在 TwinCAT 界面中选择测试轴，切换运动模式并记录电机数据。</span></p>
-      <div class="scene-label"><span class="fig-num" aria-hidden="true">07</span><span data-en="TwinCAT interface for six-axis motor testing.">TwinCAT 六轴电机测试界面。</span></div>
+      <p class="marginal"><i data-en="Fig. 8">图 8</i> <span data-en="The TwinCAT interface lets an operator select axes, switch motion modes and log motor data.">在 TwinCAT 界面中选择测试轴，切换运动模式并记录电机数据。</span></p>
+      <div class="scene-label"><span class="fig-num" aria-hidden="true">08</span><span data-en="TwinCAT interface for six-axis motor testing.">TwinCAT 六轴电机测试界面。</span></div>
       <div class="record">
         <div class="work-heading">
           <h3 class="work-title" data-en="Six-axis motor testing and reducer data collection">六轴电机测试系统与减速器数据采集</h3>
