@@ -13,6 +13,12 @@
   <link rel="stylesheet" href="editions.css">
   <link rel="stylesheet" href="refined.css">
   <style>
+    @container job (min-width:300px) and (max-width:436px) {
+      #embodied-hl .work-title {grid-column:1;}
+      #embodied-hl .work-date {grid-row:1;}
+      #embodied-hl .work-heading .venue {grid-column:1/-1;}
+    }
+    .work-heading .venue {word-break:keep-all;overflow-wrap:anywhere;}
     @media (min-width:981px) and (max-height:860px) {
       [data-layout="hybrid-plus"] .polish-bio p {margin-top:9px;line-height:1.62;}
       [data-layout="hybrid-plus"] .intro .looking {margin-top:12px;}
@@ -309,7 +315,7 @@
       <div class="record">
         <div class="work-heading">
           <h3 class="work-title">Embodied HL Agent</h3>
-          <p class="venue"><span data-en="Robot skill transfer and composition with Heuristic Learning">基于启发式学习的机器人技能迁移与组合</span></p>
+          <p class="venue"><span data-en="Personal project · Robot skill transfer and composition with Heuristic Learning">个人项目 · 基于启发式学习的机器人技能迁移与组合</span></p>
           <span class="work-date"><time datetime="2026-12" data-en="Dec 2026">2026.12</time> – <span data-en="Present">至今</span></span>
         </div>
         <div class="refined-copy">
@@ -359,7 +365,7 @@
       <div class="record">
         <div class="work-heading">
           <h3 class="work-title" data-en="Multi-agent planning for bimanual manipulation through dialogue">基于对话协商的多智能体双臂协作规划系统</h3>
-          <p class="venue"><span data-en="Shenzhen Huizhi Xingchen">深圳慧智星晨科技有限公司</span></p>
+          <p class="venue"><span data-en="Undergraduate capstone project · Shenzhen Huizhi Xingchen">本科毕业设计 · 深圳慧智星晨科技有限公司</span></p>
           <span class="work-date"><time datetime="2025-01">2025.01</time> – <time datetime="2025-06">2025.06</time></span>
         </div>
         
@@ -473,7 +479,7 @@
       <div class="record">
         <div class="work-heading">
           <h3 class="work-title" data-en="Six-axis motor testing and reducer data collection">六轴电机测试系统与减速器数据采集</h3>
-          <p class="venue"><span data-en="JAKA Robotics">节卡机器人股份有限公司</span></p>
+          <p class="venue"><span data-en="Internship · JAKA Robotics">实习 · 节卡机器人股份有限公司</span></p>
           <span class="work-date"><time datetime="2024-06">2024.06</time> – <time datetime="2024-09">2024.09</time></span>
         </div>
         
