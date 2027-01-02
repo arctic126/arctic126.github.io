@@ -298,7 +298,7 @@
 
   <section id="projects">
     <h2 data-en="Projects">项目经历</h2>
-    <article id="embodied-hl" class="project" data-year="2026" data-tags="Heuristic Learning Coding Agent Robot-Use Agent 具身智能体 启发式学习 技能复用 LIBERO Isaac Sim Qwen3-VL" data-name="Embodied HL Agent" data-name-en="Embodied HL Agent" data-topic="机器人技能迭代与复用" data-topic-en="Learning and reusing robot skills">
+    <article id="embodied-hl" class="project" data-year="2026" data-tags="Heuristic Learning Coding Agent Robot-Use Agent 具身智能体 启发式学习 技能复用 LIBERO Isaac Sim Qwen3-VL" data-name="Embodied HL Agent" data-name-en="Embodied HL Agent" data-topic="机器人技能迁移与组合" data-topic-en="Skill transfer and composition">
       <a class="preview" data-project="embodied-hl" data-scene="Isaac Sim 同色物体堆叠" data-scene-en="Stacking by height in Isaac Sim" href="videos/embodied-hl.mp4" data-clip data-caption="机械臂先将较矮的紫色圆柱放到黄色底座，确认堆叠稳定后，再将较高的紫色方块放到青色底座。Isaac Sim 仿真，3 倍速回放。" data-caption-en="The arm places the shorter purple cylinder on the yellow base, checks the stack, then moves the taller block onto the cyan base. Isaac Sim, 3× speed." aria-label="查看演示 · Isaac Sim 同色物体堆叠" data-label="Watch demo · Stacking by height in Isaac Sim">
         <video muted playsinline loop preload="none" poster="videos/preview/embodied-hl.jpg" data-src="videos/preview/embodied-hl.mp4" aria-hidden="true"></video>
         <span class="duration" aria-hidden="true">0:10</span>
@@ -309,34 +309,39 @@
       <div class="record">
         <div class="work-heading">
           <h3 class="work-title">Embodied HL Agent</h3>
-          <p class="venue"><span data-en="Heuristic Learning for reusable robot skills">基于启发式学习的机器人技能迭代与复用</span></p>
+          <p class="venue"><span data-en="Robot skill transfer and composition with Heuristic Learning">基于启发式学习的机器人技能迁移与组合</span></p>
           <span class="work-date"><time datetime="2026-12" data-en="Dec 2026">2026.12</time> – <span data-en="Present">至今</span></span>
         </div>
         <div class="refined-copy">
-          <p class="compact"><span data-en="A coding agent refines Python skills using simulation traces. A local 2B model combines these skills to carry out instructions.">在开发阶段，Coding Agent 根据仿真轨迹改进 Python 技能。执行时，本地 2B 模型根据指令选择并组合技能。</span></p>
-          <p class="narrative"><span data-en="I use Heuristic Learning (HL) to improve robot skills. A coding agent studies failed trials, edits Python skills and tests each change from identical starting states. At run time, a local 2B model selects skills from text instructions. The skills handle perception, motion and local recovery.">采用启发式学习（Heuristic Learning，HL）改进机器人技能。Coding Agent 分析失败轨迹，修改 Python 代码和参数，再从相同初态回测。执行时，本地 2B 模型根据指令组合技能，机械臂利用视觉和夹爪反馈修正抓取位置，发现滑脱后重新抓取。</span></p>
-          <p class="outcome"><span class="cn">封装复合技能后，模型在 51 条英文任务模板上的计划完全匹配率达到 <strong>94.1%</strong>（48/51）。</span><span class="en" lang="en">With composite skills, the model exactly matched the reference plan for <strong>48 of 51</strong> English instructions (94.1%).</span></p>
+          <p class="compact"><span data-en="I refined pick-and-place tools in simulation with Heuristic Learning (HL), transferred them from WidowX to Panda and used a local 2B model to combine skills for multi-object storage and delivery.">用启发式学习（HL）在仿真中迭代抓放工具，将技能从 WidowX 迁移到 Panda，再由本地 2B 模型组合技能完成多物体收纳和跨桌配送。</span></p>
+          <p class="narrative"><span class="cn">采用启发式学习（HL），由 Codex 子智能体根据仿真失败轨迹迭代抓放工具。本地 2B 模型调用这些工具，在 LIBERO 的 40 项任务中取得 <strong>99.15%</strong> 的成功率（已知初态）。</span><span class="en" lang="en">I used Heuristic Learning (HL) with Codex subagents to refine pick-and-place tools based on failed simulation trials. A local 2B model using these tools completed <strong>99.15%</strong> of trials on familiar initial states across 40 LIBERO tasks.</span></p>
+          <p class="narrative outcome"><span class="cn">从 WidowX 迁移到 Panda 时，保留原堆叠计划，改用双视角定位并按实测高度抓放，成功率从 50% 提升至 <strong>97.2%</strong>。</span><span class="en" lang="en">Transferring the same stacking plan from WidowX to Panda, I raised success from 50% to <strong>97.2%</strong> using two camera views and measured object heights.</span></p>
+          <p class="narrative outcome"><span class="cn">在 LIBERO-LoHo 的 5 项长程任务中，Agent 按指令组合抓放、关抽屉等技能，完成 <strong>229/250</strong> 回合。</span><span class="en" lang="en">The agent combined skills such as picking, placing and closing drawers to complete <strong>229 of 250</strong> trials across five long-horizon LIBERO-LoHo tasks.</span></p>
+          <p class="compact outcome"><span class="cn">在 LIBERO 已知初态下，系统成功率为 <strong>99.15%</strong>。在 LIBERO-LoHo 的 5 项长程任务中，Agent 完成了 <strong>229/250</strong> 回合。</span><span class="en" lang="en">The system reached <strong>99.15%</strong> success on familiar LIBERO starts. Across five long-horizon LIBERO-LoHo tasks, the agent completed <strong>229 of 250</strong> trials.</span></p>
         </div>
-        <p class="abstract" data-en="A coding agent analyzes simulation failures, edits Python skills and retests each change from the same initial states. A local 2B text model combines skills at run time. The same transfer function served 35 of 40 LIBERO tasks.">采用启发式学习（Heuristic Learning，HL），由 Coding Agent 分析仿真失败轨迹，修改 Python 技能并在相同初态下回测。执行时，本地 2B 模型根据指令组合技能。LIBERO 的 40 项任务中，35 项复用了同一个搬运函数。</p>
+        <p class="abstract"><span data-en="I refined pick-and-place tools in simulation with Heuristic Learning (HL), transferred them from WidowX to Panda and used a local 2B model to combine skills for multi-object storage and delivery. The system reached 99.15% success on familiar LIBERO starts and completed 229 of 250 LIBERO-LoHo trials.">用启发式学习（HL）在仿真中迭代抓放工具，将技能从 WidowX 迁移到 Panda，再由本地 2B 模型组合技能完成多物体收纳和跨桌配送。系统在 LIBERO 已知初态下的成功率为 99.15%，在 LIBERO-LoHo 上完成 229/250 回合。</span></p>
         <div class="links resources">
           <a href="https://github.com/arctic126/Embodied-HL-Agent-Lab" target="_blank" rel="noopener noreferrer"><span>GitHub</span></a>
           <a href="https://embodied-hl-agent.good-oasis-2642.chatgpt.site/" target="_blank" rel="noopener noreferrer"><span data-en="Project page">项目主页</span></a>
           <a href="videos/embodied-hl.mp4" data-clip data-caption="Isaac Sim 仿真。机械臂按高度区分两个紫色物体，先后放到黄色和青色底座上。3 倍速回放。" data-caption-en="The arm stacks the shorter and taller purple objects on the yellow and cyan bases, respectively. Isaac Sim, 3× speed."><span data-en="Simulation">仿真演示</span></a>
           <details>
-            <summary data-en="Evaluation">方法与评测</summary>
+            <summary data-en="Experiments">迁移与评测</summary>
             <div class="extra">
-              <p data-en="The text decoder of Qwen3-VL-2B-Instruct selects skills. A delivery skill expands into navigation, pickup, transport and placement. The simulator checks the final task state independently. A single transfer function served 35 of 40 LIBERO tasks.">使用 Qwen3-VL-2B-Instruct 的文本解码器选择技能。例如，一次配送调用会展开为导航、抓取、运输和放置，仿真器独立判定任务是否完成。LIBERO 的 40 项任务中，35 项复用了同一个搬运函数。</p>
-              <p class="prose-results" data-en="Of 51 English task templates, exact plan matches rose from 0 with primitive actions to 38 with added preconditions and 48 with composite skills.">在 51 条英文任务模板上，使用基础动作、补全前置条件和封装复合技能时，分别有 0、38、48 条生成计划与参考计划完全一致。</p>
+              <p><strong><span data-en="Skill refinement">工具迭代</span></strong>　<span data-en="Codex subagents inspect failed trials, adjust grasp positions, gripper openings or release points, then retest from the same starts. Validated updates stay in the skill library. A single transfer function served 35 of 40 LIBERO tasks.">Codex 调度子智能体分析仿真失败轨迹，修改抓取点、夹爪开度或释放位置，再从同一初态回测。通过验证的改动保留在技能库中。LIBERO 的 40 项任务中，35 项复用了同一个搬运函数。</span></p>
+              <p><strong><span data-en="Skill transfer">技能迁移</span></strong>　<span data-en="I kept the stacking plan fixed when transferring the skill from WidowX in SimplerEnv to Panda in Isaac Sim. The largest gain came from two-view localization, with 95 additional successes in 216 paired trials.">将 SimplerEnv 中的 WidowX 换成 Isaac Sim 中的 Panda，固定堆叠计划，逐步调整运动参数、定位方法和抓放高度。其中双视角定位带来的提升最大，成功回合数从 111 增至 206。</span></p>
+              <p class="prose-results"><span data-en="The original skill completed 108 of 216 trials on Panda. After adaptation, it completed 210.">接入原技能时完成 108/216 回合，逐步适配后完成 210/216 回合。</span></p>
               <table class="evidence">
-                <caption><span data-en="Exact plan matches across 51 English templates in CALVIN and Fetch">CALVIN 与 Fetch · 51 条英文任务模板</span></caption>
-                <thead><tr><th scope="col"><span data-en="Tool interface">工具设计</span></th><th scope="col"><span data-en="Exact matches">计划完全匹配数</span></th></tr></thead>
+                <caption><span data-en="WidowX → Panda · Paired trials with a fixed stacking plan">WidowX → Panda · 相同堆叠计划下的配对仿真实验</span></caption>
+                <thead><tr><th scope="col"><span data-en="Transfer stage">迁移步骤</span></th><th scope="col"><span data-en="Successes">成功回合</span></th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><span data-en="Primitive actions">基础动作</span></th><td>0 / 51</td></tr>
-                  <tr><th scope="row"><span data-en="Added preconditions">补全前置条件</span></th><td>38 / 51</td></tr>
-                  <tr><th scope="row"><span data-en="Composite skills">封装复合技能</span></th><td><strong>48 / 51</strong></td></tr>
+                  <tr><th scope="row"><span data-en="Original skill on Panda">接入原抓放流程</span></th><td>108 / 216</td></tr>
+                  <tr><th scope="row"><span data-en="Motion tuning">调整运动参数</span></th><td>111 / 216</td></tr>
+                  <tr><th scope="row"><span data-en="Two-view localization">引入双视角定位</span></th><td>206 / 216</td></tr>
+                  <tr><th scope="row"><span data-en="Measured object heights">按实测物高抓放</span></th><td><strong>210 / 216</strong></td></tr>
                 </tbody>
               </table>
-              <p data-en="In a separate LIBERO-Pro test with fixed plans and no model calls, the first frozen controller with grip checks and local regrasping completed 100 of 159 dynamic cases, up from 84. The test covered eight tasks with one start and one seed per task.">另在 LIBERO-Pro 的 8 项任务中固定计划，不调用模型。加入夹持监测与局部重抓后，首次冻结版本在 159 个动态条件下的任务成功数由 84 增至 100。每项任务使用一个初态和一个随机种子。</p>
+              <p><strong><span data-en="Long-horizon planning">长程规划</span></strong>　<span data-en="The agent uses the text decoder of Qwen3-VL-2B-Instruct to choose tools, bind arguments and order actions. In one task, it stored two food items, closed the drawer and moved a bowl to the cabinet top. Across five LIBERO-LoHo tasks, planning up front completed 229 of 250 trials, compared with 153 when querying the model after each step.">本地 Agent 使用 Qwen3-VL-2B-Instruct 的文本解码器选择工具、填写参数并安排顺序。例如，先把两件食品放进抽屉，关好抽屉，再将碗放到柜顶。在 LIBERO-LoHo 上，开局规划完整任务的成功率为 91.6%（229/250），逐步调用模型规划的成功率为 61.2%（153/250）。</span></p>
+              <p><span data-en="In a separate test on 51 English templates for CALVIN and Fetch, plans using composite skills exactly matched 48 reference plans (94.1%).">另用 CALVIN 和 Fetch 的 51 条英文任务模板评估工具组合。封装复合技能后，48 条生成计划与参考计划完全匹配（94.1%）。</span></p>
             </div>
           </details>
         </div>
